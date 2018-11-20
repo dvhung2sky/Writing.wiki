@@ -9,18 +9,56 @@ import re
 import pickle  
 
 ## working with a link :  
-link='https://angel.co/new_tags/tag_list_paginated?page={}&sort=startups&type=MarketTag'
-page = requests.get(link)
-soup = BeautifulSoup(page.json()["html"], "html.parser")
-data = soup.find_all(class_="item-tag")
+link='https://angel.co/new_tags/tag_list_paginated?page={}&sort=startups&type=MarketTag'  
+page = requests.get(link)  
+soup = BeautifulSoup(page.json()["html"], "html.parser")  
+data = soup.find_all(class_="item-tag")  
 
 ## advanced search: 
-
-js = "https://angel.co/company_filters/search_data"  
 headers = {"X-Requested-With": "XMLHttpRequest", "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/50.0.2661.75 Safari/537.36"}  
+js = "https://angel.co/company_filters/search_data"  
 u = "https://angel.co/companies/startups?ids%5B%5D={}&total={}&page={}&sort=signal&new=false&hexdigest={}"
 
 with requests.Session() as s:  
->params = s.post(js, data={"sort": "signal","page":1,'filter_data[signal][min]':1,'filter_data[signal][max]':10}, headers=headers).json() 
-companies = s.get(u.format("&ids%5B%5D=".join(map(str, params["ids"])),params["page"],          params["hexdigest"]), headers=headers)
+> params = s.post(js, data={"sort": "signal","page":1,'filter_data[signal][min]':1}, headers=headers).json()  
+  
+> data = s.get(u.format("&ids%5B%5D=".join(map(str, params["ids"])),params["page"],          params["hexdigest"]), headers=headers)  
+
+soup = BeautifulSoup(data.json()["html"], "html.parser")
+
+# 2- Selenium: 
+from selenium import webdriver  
+from bs4 import BeautifulSoup as bs  
+
+### call webdriver:  
+driver = webdriver.Chrome('/usr/bin/chromedriver')  
+
+### get link:  
+page = driver.get("https://angel.co/markets").page_source  
+soup = BeautifulSoup(page.json()["html"], "html.parser")    
+data = soup.find_all(class_="item-tag")   
+
+
+# 3- Scrapy
+
+## Interactive mode:  
+
+from scrapy.crawler import CrawlerProcess  
+from scrapy.utils.project import get_project_settings
+
+process = CrawlerProcess(get_project_settings())  
+for i in range(10):  
+---process.crawl('description', id_s=i\*100,id_e=i\*100+100,id_f=i)  
+
+process.start()
+
+## Spider folder:
+create a class with:  
+---start_request method  
+---parse method  
+  
+
+
+
+
 
