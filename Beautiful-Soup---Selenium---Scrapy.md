@@ -1,4 +1,15 @@
-Welcome to the data_crawling wiki!
+# Welcome to the data_crawling wiki!
+
+BeautifulSoup is a tool which help programmer quickly extract valid data from web pages.  
+BeautifulSoup is only used to parse HTML.  
+BeautifulSoup is a library.  
+ 
+Scrapy is a framework.  
+Scrapy is used to download HTML. With Scrapy, We can change proxy, can send out many requests at the same time.  
+But it has some limitations when data comes from java script or loading dynamicaly.
+
+Selenium can be used for getting data from java script or dynamically loading pages.
+
 
 # 1- Beautiful soup: 
 ## Package to import:
@@ -54,8 +65,12 @@ process.start()
 
 ## Spider folder:
 create a class with:  
----start_request method  
----parse method  
+Start_request method:  
+------link = 'https://www.google.com/search?q='  
+------request = scrapy.Request(url=link, callback=self.parse)  
+
+Parse method:  
+------response.xpath("//div[@id='main_content']/div[@id='section_left']/div[2]//a/text()").extract()
   
 
 
