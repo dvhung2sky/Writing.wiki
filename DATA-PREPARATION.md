@@ -1,4 +1,4 @@
-# Classification problem : multi-feature input / binary output
+# multi-feature input / binary output
 
 ## Import data : csv file  ---> pandas
 df = pd.read_csv('loan_train.csv')
