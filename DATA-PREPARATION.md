@@ -5,7 +5,7 @@ df = pd.read_csv('loan_train.csv')
 
 ## Data assessment
 df.head()  
-df['loan_status'].values
+df['loan_status'].values  
 df['AAA'].value_count()  
 
 ## Data visualization 
