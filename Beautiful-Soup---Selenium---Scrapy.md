@@ -45,10 +45,10 @@ from bs4 import BeautifulSoup as bs
 driver = webdriver.Chrome('/usr/bin/chromedriver')  
 
 ### get link:  
-driver.get("https://angel.co/markets")
-html = driver.page_source
-driver.quit()
-soup = bs(html,"html.parser")
+driver.get("https://angel.co/markets")  
+html = driver.page_source  
+driver.quit()  
+soup = bs(html,"html.parser")  
 
 
 
