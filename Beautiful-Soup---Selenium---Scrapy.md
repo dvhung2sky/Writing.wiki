@@ -45,9 +45,11 @@ from bs4 import BeautifulSoup as bs
 driver = webdriver.Chrome('/usr/bin/chromedriver')  
 
 ### get link:  
-page = driver.get("https://angel.co/markets").page_source  
-soup = BeautifulSoup(page.json()["html"], "html.parser")    
-data = soup.find_all(class_="item-tag")   
+driver.get("https://angel.co/markets")
+html = driver.page_source
+driver.quit()
+soup = bs(html,"html.parser")
+
 
 
 # 3- Scrapy
