@@ -23,6 +23,11 @@ import pickle
 link='https://angel.co/new_tags/tag_list_paginated?page={}&sort=startups&type=MarketTag'  
 page = requests.get(link)  
 soup = BeautifulSoup(page.json()["html"], "html.parser")  
+or  
+soup = BeautifulSoup(page.content, 'html.parser')
+
+
+
 data = soup.find_all(class_="item-tag")  
 
 ## advanced search: 
@@ -35,7 +40,7 @@ with requests.Session() as s:
   
 > data = s.get(u.format("&ids%5B%5D=".join(map(str, params["ids"])),params["page"],          params["hexdigest"]), headers=headers)  
 
-soup = BeautifulSoup(data.json()["html"], "html.parser")
+soup = BeautifulSoup(data.json()["html"], "html.parser")  
 
 # 2- Selenium: 
 from selenium import webdriver  
