@@ -35,6 +35,7 @@ Feature.head()
 from sklearn import preprocessing  
 X= preprocessing.StandardScaler().fit(X).transform(X)  
 
+
 Standardize features by removing the mean and scaling to unit variance:  
 z = (x - u) / s  
 u : mean, s: standard deviation  
@@ -42,6 +43,27 @@ u : mean, s: standard deviation
 ## Create train data / test data
 from sklearn.model_selection import train_test_split
 X_train, X_test, y_train, y_test = train_test_split( X, y, test_size=0.2, random_state=5)
+
+sklearn.model_selection.train_test_split : 
+    - If None, the random number generator is the RandomState instance used by np.random.  
+        https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html  
+    - X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.33, random_state=42)  
+
+
+    - everytime you run it without specifying random_state, you will get a different result  
+        https://stackoverflow.com/questions/28064634/random-state-pseudo-random-numberin-scikit-learn  
+
+    - everytime you use 42, you will always get the same output the first time you make the split.  
+    - This is useful if you want reproducible results,  
+    - It doesn't matter what the actual random_state number is 42, 0, 21  
+    - You should set the random_state to a fixed number while you test stuff, but then remove it in production.  
+
+
+
+
+
+
+
 
 ## Metric measurement
 from sklearn.metrics import jaccard_similarity_score   
