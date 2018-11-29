@@ -56,6 +56,24 @@ driver.quit()
 soup = bs(html,"html.parser")  
 
 
+from selenium import webdriver  
+from selenium.webdriver.common.keys import Keys  
+from selenium.webdriver.common.action_chains import ActionChains  
+browser = webdriver.Chrome(executable_path=r"F:\Downloads\chromedriver_win32\chromedriver.exe")  
+browser.get("http://www.facebook.com")  
+email = browser.find_element_by_name("email")  
+email.send_keys("Your_Username_Goes_Here",Keys.TAB)  
+pw = browser.find_element_by_name("pass")   
+pw.send_keys("Your_Password_Goes_Here",Keys.RETURN)  
+
+
+
+
+
+
+
+
+
 
 # 3- Scrapy
 
