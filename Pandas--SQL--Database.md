@@ -80,14 +80,14 @@ WHERE city = " "
 
 ## insert data
 
-conn = sqlite3.connect(db)
-c = conn.cursor()
-c.executemany("INSERT INTO npi_data VALUES (?,?,?,?)",db_list)
-conn.commit()
+conn = sqlite3.connect(db)  
+c = conn.cursor()  
+c.executemany("INSERT INTO npi_data VALUES (?,?,?,?)",db_list)  
+conn.commit()  
 
 ## get data
-c.execute("SELECT * FROM npi_data WHERE state='CA'")
-result = c.fetchall()
+c.execute("SELECT * FROM npi_data WHERE state='CA'")  
+result = c.fetchall()  
 
 
 
